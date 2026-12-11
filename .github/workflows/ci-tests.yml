@@ -16,20 +16,22 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Can't use env in the s2geometry workflow: keep PYTHON_VERSION synced with
+# jobs.s2geometry.with.python-version
 env:
   ARCH_ON_CI: "normal"
   IS_CRON: "false"
-  PYTHON_VERSION: "3.11"
+  PYTHON_VERSION: "3.14"
 
 jobs:
   s2geometry:
     uses: Small-Bodies-Node/sbsearch/.github/workflows/s2geometry-venv.yml@main
     with:
-      python-version: "3.11"
+      python-version: "3.14"
   test:
     name: CI testing
     needs: [s2geometry]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       # Label used to access the service container
       redis:
